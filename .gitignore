@@ -1,0 +1,35 @@
+# Visual Studio
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+
+# Build output
+bin/
+obj/
+out/
+build/
+AppPackages/
+
+# Native build artifacts
+*.o
+*.obj
+*.lib
+*.exp
+*.pdb
+
+# Package artifacts
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+
+# Third-party / SDK binaries (never commit)
+*.dll
+*.exe
+
+# Logs & temp files
+*.log
+*.tmp
+*.cache
