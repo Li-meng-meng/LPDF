@@ -10,6 +10,7 @@ bin/
 obj/
 out/
 build/
+build_test/
 AppPackages/
 
 # Native build artifacts

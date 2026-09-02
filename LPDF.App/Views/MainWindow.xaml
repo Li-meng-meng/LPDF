@@ -1,0 +1,254 @@
+<Window x:Class="LPDF.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="clr-namespace:LPDF.UI.Kit.Controls;assembly=LPDF.UI.Kit"
+        mc:Ignorable="d"
+        Title="{Binding Title}"
+        Height="800" Width="1200"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Resources/app.ico">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- 主菜单栏 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 工具栏 -->
+            <RowDefinition Height="*"/>
+            <!-- 主要内容区域 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 状态栏 -->
+        </Grid.RowDefinitions>
+
+        <!-- 主菜单栏 -->
+        <Menu Grid.Row="0" Padding="8,4">
+            <MenuItem Header="{Binding FileMenuHeader}">
+                <MenuItem Header="{Binding OpenFileCommandText}" Command="{Binding OpenFileCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📁" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="{Binding CloseFileCommandText}" Command="{Binding CloseFileCommand}" IsEnabled="{Binding IsFileOpen}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="❌" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="{Binding SaveCommandText}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsFileOpen}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="💾" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding SaveAsCommandText}" Command="{Binding SaveAsCommand}" IsEnabled="{Binding IsFileOpen}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📥" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="{Binding RecentFilesHeader}" ItemsSource="{Binding RecentFiles}"
+                         DisplayMemberPath="FileName" Command="{Binding OpenRecentFileCommand}"
+                         CommandParameter="{Binding FilePath}"/>
+                <Separator/>
+                <MenuItem Header="{Binding ExitCommandText}" Command="{Binding ExitCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🚪" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="{Binding EditMenuHeader}">
+                <MenuItem Header="{Binding UndoCommandText}" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="↩️" FontSize="16"/>
+                    </MenuItem.Icon>
+                    <MenuItem.InputBindings>
+                        <KeyBinding Key="Z" Modifiers="Control"/>
+                    </MenuItem.InputBindings>
+                </MenuItem>
+                <MenuItem Header="{Binding RedoCommandText}" Command="{Binding RedoCommand}" IsEnabled="{Binding CanRedo}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="↪️" FontSize="16"/>
+                    </MenuItem.Icon>
+                    <MenuItem.InputBindings>
+                        <KeyBinding Key="Y" Modifiers="Control"/>
+                    </MenuItem.InputBindings>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="{Binding SelectAllCommandText}" Command="{Binding SelectAllCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📋" FontSize="16"/>
+                    </MenuItem.Icon>
+                    <MenuItem.InputBindings>
+                        <KeyBinding Key="A" Modifiers="Control"/>
+                    </MenuItem.InputBindings>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="{Binding ViewMenuHeader}">
+                <MenuItem Header="{Binding ZoomInCommandText}" Command="{Binding ZoomInCommand}" IsEnabled="{Binding IsFileOpen}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🔍" FontSize="16"/>
+                    </MenuItem.Icon>
+                    <MenuItem.InputBindings>
+                        <KeyBinding Key="OemPlus" Modifiers="Control"/>
+                    </MenuItem.InputBindings>
+                </MenuItem>
+                <MenuItem Header="{Binding ZoomOutCommandText}" Command="{Binding ZoomOutCommand}" IsEnabled="{Binding IsFileOpen}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🔎" FontSize="16"/>
+                    </MenuItem.Icon>
+                    <MenuItem.InputBindings>
+                        <KeyBinding Key="OemMinus" Modifiers="Control"/>
+                    </MenuItem.InputBindings>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="{Binding FitPageCommandText}" Command="{Binding FitPageCommand}" IsEnabled="{Binding IsFileOpen}"/>
+                <MenuItem Header="{Binding FitWidthCommandText}" Command="{Binding FitWidthCommand}" IsEnabled="{Binding IsFileOpen}"/>
+                <Separator/>
+                <MenuItem Header="{Binding ToggleToolbarCommandText}" Command="{Binding ToggleToolbarCommand}" IsChecked="{Binding ShowToolbar}"/>
+                <MenuItem Header="{Binding ToggleSidebarCommandText}" Command="{Binding ToggleSidebarCommand}" IsChecked="{Binding ShowSidebar}"/>
+                <MenuItem Header="{Binding ToggleStatusBarCommandText}" Command="{Binding ToggleStatusBarCommand}" IsChecked="{Binding ShowStatusBar}"/>
+            </MenuItem>
+
+            <MenuItem Header="{Binding ToolsMenuHeader}">
+                <MenuItem Header="{Binding SettingsCommandText}" Command="{Binding SettingsCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="⚙️" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding AnnotationsCommandText}" Command="{Binding AnnotationsCommand}" IsEnabled="{Binding IsFileOpen}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="✏️" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="{Binding HelpMenuHeader}">
+                <MenuItem Header="{Binding AboutCommandText}" Command="{Binding AboutCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="ℹ️" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <!-- 工具栏 -->
+        <ToolBar Grid.Row="1" Padding="8,4" Band="1" BandIndex="1">
+            <Button Command="{Binding OpenFileCommand}" ToolTip="{Binding OpenFileCommandText}">
+                <TextBlock Text="📁" FontSize="18"/>
+            </Button>
+            <Button Command="{Binding SaveCommand}" ToolTip="{Binding SaveCommandText}" IsEnabled="{Binding IsFileOpen}">
+                <TextBlock Text="💾" FontSize="18"/>
+            </Button>
+            <Separator/>
+            <Button Command="{Binding UndoCommand}" ToolTip="{Binding UndoCommandText}" IsEnabled="{Binding CanUndo}">
+                <TextBlock Text="↩️" FontSize="18"/>
+            </Button>
+            <Button Command="{Binding RedoCommand}" ToolTip="{Binding RedoCommandText}" IsEnabled="{Binding CanRedo}">
+                <TextBlock Text="↪️" FontSize="18"/>
+            </Button>
+            <Separator/>
+            <Button Command="{Binding ZoomInCommand}" ToolTip="{Binding ZoomInCommandText}" IsEnabled="{Binding IsFileOpen}">
+                <TextBlock Text="🔍" FontSize="18"/>
+            </Button>
+            <Button Command="{Binding ZoomOutCommand}" ToolTip="{Binding ZoomOutCommandText}" IsEnabled="{Binding IsFileOpen}">
+                <TextBlock Text="🔎" FontSize="18"/>
+            </Button>
+            <Separator/>
+            <TextBlock Text="{Binding ZoomLevelText}" VerticalAlignment="Center" Margin="8,0"/>
+        </ToolBar>
+
+        <!-- 主要内容区域 -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" MinWidth="150" MaxWidth="400"/>
+                <!-- 侧边栏 -->
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <!-- 主内容区 -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 侧边栏 -->
+            <Border Grid.Column="0" BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                   BorderThickness="0,0,1,0" Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+                   Visibility="{Binding ShowSidebar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <!-- 缩略图列表 -->
+                        <TextBlock Text="{Binding ThumbnailsHeader}" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <ItemsControl ItemsSource="{Binding Thumbnails}" Margin="0,0,0,16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Gray" BorderThickness="1" Margin="2" Padding="4"
+                                           Background="White" Cursor="Hand">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding PageNumber}" FontSize="10" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding ThumbnailText}" FontSize="9"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- 书签列表 -->
+                        <TextBlock Text="{Binding BookmarksHeader}" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <ItemsControl ItemsSource="{Binding Bookmarks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Title}" Margin="2,4" Cursor="Hand" Foreground="Blue"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Width="2" HorizontalAlignment="Stretch"
+                         Visibility="{Binding ShowSidebar, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+            <!-- 主内容区域 -->
+            <Border Grid.Column="2" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                <Grid>
+                    <!-- PDF查看器占位符 -->
+                    <ContentControl Content="{Binding PdfViewerContent}"/>
+
+                    <!-- 无文件打开时的提示 -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Visibility="{Binding IsFileOpen, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                        <TextBlock Text="📄" FontSize="64" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                        <TextBlock Text="{Binding WelcomeMessage}" FontSize="18" Foreground="Gray" HorizontalAlignment="Center"/>
+                        <Button Content="{Binding OpenFileCommandText}" Command="{Binding OpenFileCommand}"
+                               Margin="0,16,0,0" Padding="16,8" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 状态栏 -->
+        <StatusBar Grid.Row="3" Padding="8,4" Visibility="{Binding ShowStatusBar, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock Text="{Binding PageInfo}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding ZoomLevelText}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+
+    <!-- 窗口样式 -->
+    <Window.Style>
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"/>
+        </Style>
+    </Window.Style>
+</Window>

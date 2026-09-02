@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:Converters="clr-namespace:LPDF.UI.Kit.Converters">
+
+    <!-- Base theme resources - will be merged with specific theme (Light/Dark) -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Spacing.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/Button.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/TextBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/CheckBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/RadioButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/PDFViewer.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/PDFToolbar.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Style/PDFThumbnailView.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Global Converters -->
+    <Converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    <Converters:ColorToBrushConverter x:Key="ColorToBrushConverter"/>
+    <Converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+    <Converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+
+</ResourceDictionary>

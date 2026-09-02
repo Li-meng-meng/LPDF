@@ -1,0 +1,179 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:LPDF.UI.Kit.Controls">
+
+    <!-- PDFToolbar Control Template -->
+    <Style TargetType="{x:Type controls:PDFToolbar}">
+        <Setter Property="Background" Value="{DynamicResource ToolbarBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Height" Value="48"/>
+        <Setter Property="Padding" Value="{StaticResource ControlPadding}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:PDFToolbar}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left Section: File Operations -->
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Button Content="📄"
+                                        Command="{Binding OpenCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                        ToolTip="Open PDF"
+                                        Style="{StaticResource MediumSecondaryButton}"/>
+                                <Button Content="🖨️"
+                                        Command="{Binding PrintCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                        ToolTip="Print"
+                                        Style="{StaticResource MediumSecondaryButton}"
+                                        Visibility="{TemplateBinding IsPrintEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            </StackPanel>
+
+                            <!-- Center Section: Navigation & Zoom -->
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        >
+                                <!-- Page Navigation Group -->
+                                <Border Background="{DynamicResource ToolbarGroupBackground}"
+                                        BorderBrush="{DynamicResource ToolbarGroupBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource SmallCornerRadius}"
+                                        Padding="{StaticResource ExtraSmallPadding}">
+                                    <StackPanel Orientation="Horizontal" >
+                                        <Button Content="⏮"
+                                                Command="{Binding FirstPageCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="First Page"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                        <Button Content="◀"
+                                                Command="{Binding PreviousPageCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="Previous Page"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                        <Border BorderBrush="{DynamicResource ToolbarGroupBorder}"
+                                                BorderThickness="1,0,0,0"
+                                                Padding="{StaticResource ExtraSmallHorizontalPadding}">
+                                            <StackPanel Orientation="Horizontal" >
+                                                <controls:TextBox Text="{Binding CurrentPage, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}, Mode=TwoWay}"
+                                                                 Width="40"
+                                                                 TextAlignment="Center"
+                                                                 Style="{StaticResource SmallTextBox}"/>
+                                                <TextBlock Text="/"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource MutedText}"/>
+                                                <TextBlock Text="{Binding TotalPages, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                           VerticalAlignment="Center"
+                                                           MinWidth="30"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Button Content="▶"
+                                                Command="{Binding NextPageCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="Next Page"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                        <Button Content="⏭"
+                                                Command="{Binding LastPageCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="Last Page"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Zoom Control Group -->
+                                <Border Background="{DynamicResource ToolbarGroupBackground}"
+                                        BorderBrush="{DynamicResource ToolbarGroupBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource SmallCornerRadius}"
+                                        Padding="{StaticResource ExtraSmallPadding}">
+                                    <StackPanel Orientation="Horizontal" >
+                                        <Button Content="➖"
+                                                Command="{Binding ZoomOutCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="Zoom Out"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                        <Border BorderBrush="{DynamicResource ToolbarGroupBorder}"
+                                                BorderThickness="1,0,0,0"
+                                                Padding="{StaticResource ExtraSmallHorizontalPadding}">
+                                            <TextBlock Text="{Binding ZoomLevel, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}, StringFormat='{}{0:P0}'}"
+                                                       VerticalAlignment="Center"
+                                                       MinWidth="45"
+                                                       TextAlignment="Center"
+                                                       Style="{StaticResource BodyTextBlockStyle}"/>
+                                        </Border>
+                                        <Button Content="➕"
+                                                Command="{Binding ZoomInCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="Zoom In"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- View Mode Dropdown -->
+                                <ComboBox SelectedItem="{Binding ViewMode, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                          Width="120"
+                                          Style="{StaticResource MediumComboBox}">
+                                    <ComboBoxItem Content="Single Page" Tag="SinglePage"/>
+                                    <ComboBoxItem Content="Two Pages" Tag="TwoPages"/>
+                                    <ComboBoxItem Content="Continuous" Tag="Continuous"/>
+                                    <ComboBoxItem Content="2-Up Continuous" Tag="TwoPageContinuous"/>
+                                    <ComboBoxItem Content="Horizontal" Tag="Horizontal"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <!-- Right Section: Search -->
+                            <StackPanel Grid.Column="2"
+                                        Orientation="Horizontal"
+                                                                                Visibility="{TemplateBinding IsSearchEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Border Background="{DynamicResource ToolbarGroupBackground}"
+                                        BorderBrush="{DynamicResource ToolbarGroupBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource SmallCornerRadius}"
+                                        Padding="{StaticResource ExtraSmallPadding}">
+                                    <StackPanel Orientation="Horizontal" >
+                                        <controls:TextBox Width="180"
+                                                         Style="{StaticResource MediumTextBox}"/>
+                                        <Button Content="🔍"
+                                                Command="{Binding SearchCommand, RelativeSource={RelativeSource AncestorType=controls:PDFToolbar}}"
+                                                ToolTip="Search"
+                                                Style="{StaticResource SmallTextButton}"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Far Right: Options Menu -->
+                            <Button Grid.Column="3"
+                                    Content="⋮"
+                                    ToolTip="More Options"
+                                    Style="{StaticResource MediumSecondaryButton}">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Rotate Clockwise" InputGestureText="Ctrl+R"/>
+                                        <MenuItem Header="Rotate Counter-Clockwise" InputGestureText="Ctrl+Shift+R"/>
+                                        <Separator/>
+                                        <MenuItem Header="Single Page" IsCheckable="True"/>
+                                        <MenuItem Header="Two Pages" IsCheckable="True"/>
+                                        <MenuItem Header="Continuous" IsCheckable="True" IsChecked="True"/>
+                                        <Separator/>
+                                        <MenuItem Header="Show Thumbnails" IsCheckable="True" IsChecked="True"/>
+                                        <MenuItem Header="Show Bookmarks" IsCheckable="True"/>
+                                        <Separator/>
+                                        <MenuItem Header="Properties..."/>
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Toolbar-Specific Resources -->
+    <SolidColorBrush x:Key="ToolbarGroupBackground" Color="{DynamicResource BackgroundSecondaryColor}"/>
+    <SolidColorBrush x:Key="ToolbarGroupBorder" Color="{DynamicResource BorderSecondaryColor}"/>
+
+</ResourceDictionary>

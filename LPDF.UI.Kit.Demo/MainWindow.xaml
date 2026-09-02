@@ -1,0 +1,147 @@
+﻿<Window x:Class="LPDF.UI.Kit.Demo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LPDF.UI.Kit.Demo"
+        xmlns:controls="clr-namespace:LPDF.UI.Kit.Controls;assembly=LPDF.UI.Kit"
+        xmlns:themes="clr-namespace:LPDF.UI.Kit.Themes;assembly=LPDF.UI.Kit"
+        mc:Ignorable="d"
+        Title="LPDF UI Kit Demo" Height="600" Width="900">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header with Theme Toggle -->
+        <Border Grid.Row="0"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                Padding="{StaticResource MediumPadding}"
+                Margin="{StaticResource MediumMargin}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="Theme: " VerticalAlignment="Center" Margin="0,0,8,0" />
+                <controls:Button Content="Light" Click="OnLightThemeClick" />
+                <controls:Button Content="Dark" Click="OnDarkThemeClick" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="{StaticResource LargeMargin}">
+
+                <!-- Title Section -->
+                <TextBlock Text="LPDF UI Kit Controls Demo"
+                           Style="{StaticResource TitleTextStyle}"
+                           Margin="{StaticResource MediumMargin}" />
+
+                <!-- Buttons Section -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="{StaticResource MediumCornerRadius}"
+                        Padding="{StaticResource MediumPadding}"
+                        Margin="{StaticResource MediumMargin}">
+                    <StackPanel>
+                        <TextBlock Text="Buttons" Style="{StaticResource SubheaderTextStyle}" />
+                        <WrapPanel Margin="{StaticResource SmallMargin}">
+                            <controls:Button Content="Primary Button" Margin="{StaticResource SmallMargin}" />
+                            <controls:Button Content="Secondary Button"
+                                          Style="{StaticResource SecondaryButtonStyle}"
+                                          Margin="{StaticResource SmallMargin}" />
+                            <controls:Button Content="Text Button"
+                                          Style="{StaticResource TextButtonStyle}"
+                                          Margin="{StaticResource SmallMargin}" />
+                            <controls:Button Content="Disabled" IsEnabled="False" Margin="{StaticResource SmallMargin}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- TextBox Section -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="{StaticResource MediumCornerRadius}"
+                        Padding="{StaticResource MediumPadding}"
+                        Margin="{StaticResource MediumMargin}">
+                    <StackPanel>
+                        <TextBlock Text="TextBox" Style="{StaticResource SubheaderTextStyle}" />
+                        <WrapPanel Margin="{StaticResource SmallMargin}">
+                            <controls:TextBox Width="200"
+                                           Watermark="Enter text here..."
+                                           Margin="{StaticResource SmallMargin}" />
+                            <controls:TextBox Width="200"
+                                           Text="Sample text"
+                                           Margin="{StaticResource SmallMargin}" />
+                            <controls:TextBox Width="200"
+                                           IsEnabled="False"
+                                           Text="Disabled textbox"
+                                           Margin="{StaticResource SmallMargin}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- CheckBox Section -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="{StaticResource MediumCornerRadius}"
+                        Padding="{StaticResource MediumPadding}"
+                        Margin="{StaticResource MediumMargin}">
+                    <StackPanel>
+                        <TextBlock Text="CheckBox" Style="{StaticResource SubheaderTextStyle}" />
+                        <StackPanel Margin="{StaticResource SmallMargin}">
+                            <controls:CheckBox Content="Unchecked Option" />
+                            <controls:CheckBox Content="Checked Option" IsChecked="True" />
+                            <controls:CheckBox Content="Disabled Option" IsEnabled="False" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- RadioButton Section -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="{StaticResource MediumCornerRadius}"
+                        Padding="{StaticResource MediumPadding}"
+                        Margin="{StaticResource MediumMargin}">
+                    <StackPanel>
+                        <TextBlock Text="RadioButton" Style="{StaticResource SubheaderTextStyle}" />
+                        <StackPanel Margin="{StaticResource SmallMargin}">
+                            <controls:RadioButton Content="Option 1" GroupName="Group1" />
+                            <controls:RadioButton Content="Option 2" GroupName="Group1" IsChecked="True" />
+                            <controls:RadioButton Content="Option 3" GroupName="Group1" />
+                            <controls:RadioButton Content="Disabled Option" GroupName="Group2" IsEnabled="False" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Typography Demo -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="{StaticResource MediumCornerRadius}"
+                        Padding="{StaticResource MediumPadding}"
+                        Margin="{StaticResource MediumMargin}">
+                    <StackPanel>
+                        <TextBlock Text="Typography" Style="{StaticResource SubheaderTextStyle}" />
+                        <StackPanel Margin="{StaticResource SmallMargin}">
+                            <TextBlock Text="Caption Text" Style="{StaticResource CaptionTextStyle}" />
+                            <TextBlock Text="Body Text" Style="{StaticResource BodyTextStyle}" />
+                            <TextBlock Text="Subheader Text" Style="{StaticResource SubheaderTextStyle}" />
+                            <TextBlock Text="Header Text" Style="{StaticResource HeaderTextStyle}" />
+                            <TextBlock Text="Title Text" Style="{StaticResource TitleTextStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Button Sizes Demo -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="{StaticResource MediumCornerRadius}"
+                        Padding="{StaticResource MediumPadding}"
+                        Margin="{StaticResource MediumMargin}">
+                    <StackPanel>
+                        <TextBlock Text="Button Sizes" Style="{StaticResource SubheaderTextStyle}" />
+                        <StackPanel Margin="{StaticResource SmallMargin}">
+                            <controls:Button Content="Small Button" Size="Small" Width="120" />
+                            <controls:Button Content="Medium Button" Size="Medium" Width="120" Margin="0,4,0,0" />
+                            <controls:Button Content="Large Button" Size="Large" Width="120" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

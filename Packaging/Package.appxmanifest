@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10">
+
+  <Identity
+    Name="53823LPDF.LPDFReader"
+    Publisher="CN=YourPublisherID"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64"/>
+
+  <Properties>
+    <DisplayName>LPDF Reader</DisplayName>
+    <PublisherDisplayName>Your Publisher Name</PublisherDisplayName>
+    <Logo>StoreAssets\Icons\StoreLogo.png</Logo>
+    <Description>Professional PDF reader with advanced features for viewing, annotating, and managing PDF documents.</Description>
+  </Properties>
+
+  <Resources>
+    <Resource Language="en-us"/>
+    <Resource Language="zh-cn"/>
+  </Resources>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.22621.0"/>
+    <PackageDependency Name="Microsoft.VCLibs.140.00" MinVersion="14.0.29231.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"/>
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust"/>
+    <Capability Name="internetClient"/>
+    <Capability Name="privateNetworkClientServer"/>
+    <Capability Name="removableStorage"/>
+  </Capabilities>
+
+  <Applications>
+    <Application Id="LPDFReaderApp" Executable="LPDF.UI.Kit.Demo.exe" EntryPoint="LPDF.UI.Kit.Demo.App">
+      <uap:VisualElements
+        DisplayName="LPDF Reader"
+        Square150x150Logo="StoreAssets\Icons\Square150x150Logo.png"
+        Square44x44Logo="StoreAssets\Icons\Square44x44Logo.png"
+        Description="Professional PDF reader with advanced features"
+        BackgroundColor="#FFFFFF"
+        ForegroundText="dark">
+
+        <uap:DefaultTile Wide310x150Logo="StoreAssets\Icons\Wide310x150Logo.png" Square310x310Logo="StoreAssets\Icons\Square310x310Logo.png"/>
+        <uap:SplashScreen Image="StoreAssets\Icons\SplashScreen.png" BackgroundColor="#FFFFFF"/>
+
+        <uap:ApplicationList>
+          <uap:ApplicationListEntry AppListEntry="default"/>
+        </uap:ApplicationList>
+      </uap:VisualElements>
+
+      <Extensions>
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.pdf.fileHandler" Id="pdfHandler" DisplayName="PDF File Handler" Description="Handle PDF files">
+            <uap3:Properties>
+              <pdfHandler Format=".pdf" />
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+
+        <desktop:Extension Category="windows.fileTypeAssociation">
+          <desktop:FileTypeAssociation Name=".pdf">
+            <desktop:DisplayName>PDF Document</desktop:DisplayName>
+            <desktop:EditFlags OpenIsSafe="true" />
+            <desktop:SupportedFileTypes>
+              <desktop:FileType>.pdf</desktop:FileType>
+            </desktop:SupportedFileTypes>
+          </desktop:FileTypeAssociation>
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Build>
+    <BuildMetadata>
+      <VisualStudio>2022</VisualStudio>
+    </BuildMetadata>
+  </Build>
+
+</Package>

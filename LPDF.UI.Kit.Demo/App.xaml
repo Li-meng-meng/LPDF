@@ -1,0 +1,15 @@
+﻿<Application x:Class="LPDF.UI.Kit.Demo.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LPDF.UI.Kit.Demo"
+             xmlns:themes="clr-namespace:LPDF.UI.Kit.Themes"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Generic.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/LPDF.UI.Kit;component/Themes/Light.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

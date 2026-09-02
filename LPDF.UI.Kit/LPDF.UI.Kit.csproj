@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LPDF.UI.Kit</RootNamespace>
+    <AssemblyName>LPDF.UI.Kit</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Class1.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Themes\Fonts\" />
+  </ItemGroup>
+
+</Project>

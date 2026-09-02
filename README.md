@@ -1,74 +1,105 @@
-# LPDF
+# LPDF Lib - Facade Layer Solution
 
-**Fast, private, and easy PDF editing for Windows.**
+## Overview
 
-LPDF is a native Windows PDF editor being built for distribution through the Microsoft Store. It is designed around local-first privacy, fast rendering, and a clean, modern interface — so you can read, annotate, fill, sign, and manage PDF documents without sending your files anywhere.
+LPDFLib is the high-level facade layer for the LPDF project, providing a user-friendly C# API for PDF document viewing and manipulation.
 
-> Status: Early stage. Architecture and product planning are in progress; there are no stable builds yet.
+## Solution Structure
 
-## Why LPDF
+```
+LPDFLib.sln
+├── LPDFLib.Core          # Core interfaces and base types
+│   ├── Interfaces/       # Core interface definitions
+│   ├── Models/          # Data models and result types
+│   ├── Exceptions/      # Custom exception types
+│   └── Events/          # Event definitions and arguments
+│
+└── LPDFLib              # High-level facade implementation
+    ├── Tools/           # PDF tools and tool management
+    ├── Viewer/          # PDF viewer functionality
+    ├── Annotations/     # Annotation types and handlers
+    └── Events/          # Event handlers and routing
+```
 
-- **Local-first and private** — documents are processed on your device by default. No account or cloud upload is required for core features.
-- **Fast and lightweight** — built as a native Windows application on a self-maintained PDF engine core (LPDFkit), designed to stay smooth even with large documents.
-- **Free where it matters** — core reading, annotation, form filling, and document management are planned to be free, with advanced capabilities available as a one-time purchase.
-- **Modern and clean** — modular architecture with a dedicated UI component kit and a strict MVVM application layer.
+## Architecture
 
-## Planned Features
+### Core Layer (LPDFLib.Core)
+- **Interfaces**: Define contracts for documents, pages, annotations, viewers, and tools
+- **Models**: Result types and data transfer objects
+- **Exceptions**: Custom exception hierarchy for LPDF-specific errors
+- **Events**: Event definitions for document lifecycle and user interactions
 
-### Reading & Browsing
+### Facade Layer (LPDFLib)
+- **PDFDocument**: High-level document operations
+- **PDFPage**: Page rendering and content access
+- **PDFAnnotation**: Annotation creation and management
+- **PDFViewer**: Document viewing and navigation
+- **PDFToolManager**: Tool coordination and user interaction
 
-- Continuous, single-page, and double-page scrolling
-- Zoom (50%–800%), fit-to-page, and fit-to-width
-- Page rotation, outline (bookmark) navigation, and thumbnails
-- Full-text search with hit highlighting
-- Reading mode and dark mode
-
-### Annotations
-
-- Highlight, underline, strikeout, and squiggly
-- Sticky notes, text boxes, and callouts
-- Freehand ink
-- Stamps and attachments (planned)
-
-### Forms & Signatures
-
-- Fill, save, and clear PDF forms (text, checkboxes, radio buttons, dropdowns, dates)
-- Handwritten, typed, and image signatures
+## Key Components
 
 ### Document Management
+```csharp
+// Open a document
+var result = await PDFDocument.OpenAsync("document.pdf");
+if (result.IsSuccess) {
+    var document = result.Document;
+    // Access document properties
+    int pageCount = document.PageCount;
+    var page = document.GetPage(0);
+}
+```
 
-- Insert, delete, rotate, extract, and reorder pages
-- Merge and split PDFs
-- Export pages as images
-- Print through the system print dialog
+### Viewer Operations
+```csharp
+// Create viewer and load document
+var viewer = new PDFViewer();
+var document = await viewer.OpenDocumentAsync("document.pdf");
 
-### Security
+// Navigate pages
+viewer.GoToPage(5);
+viewer.GoToNextPage();
+viewer.GoToPreviousPage();
 
-- Open-password and permission protection (planned)
+// Control zoom
+viewer.Zoom = 1.5; // 150%
+```
 
-## Roadmap
+### Tool Management
+```csharp
+// Create tool manager
+var toolManager = new PDFToolManager();
 
-| Version | Highlights |
-| --- | --- |
-| V1.0 | Reading, search, text selection, annotations, forms, signatures, page management, merge/split, image export, print |
-| V1.1 | Text editing, measurement annotations |
-| V1.2 | Image editing, PDF ↔ Word/Excel/PPT conversion, batch export |
-| V2.0 | OCR (searchable PDFs), digital signatures, batch processing |
+// Register tools
+toolManager.RegisterTool(new SelectionTool());
+toolManager.RegisterTool(new HandTool());
+toolManager.RegisterTool(new HighlightTool());
 
-## Technology
+// Activate a tool
+var selectionTool = toolManager.GetTool<SelectionTool>();
+toolManager.ActivateTool(selectionTool);
+```
 
-- Windows 10/11, x64 (ARM64 planned)
-- .NET 8 / WPF
-- LPDFkit — self-maintained PDF engine core
-- MSIX packaging for Microsoft Store distribution
-- Strict MVVM architecture with modular libraries (UI kit, engine core, conversion, OCR)
+## Design Principles
 
-## Repository
+1. **Interface-First Design**: All major components implement well-defined interfaces
+2. **Event-Driven Architecture**: Components communicate through events for loose coupling
+3. **MVVM Ready**: Designed to work seamlessly with MVVM patterns in WPF applications
+4. **Exception Safety**: Custom exception hierarchy provides detailed error information
+5. **Async Support**: Document operations support async/await patterns
 
-This repository currently contains the early-stage project description. Source code and detailed documentation will be added as development progresses.
+## Dependencies
+
+- .NET 8.0
+- System.Drawing.Common (for bitmap operations)
+- System.Memory (for performance optimizations)
+
+## Next Steps
+
+- [ ] T3.1.2: Define internal architecture (coordinate systems, caching, event routing)
+- [ ] T3.2.1: Implement document domain model
+- [ ] T3.3.1: Build LPDFToolManager central facade
 
 ## License
 
-© 2026 LPDF. All rights reserved.
-
-Third-party components used by LPDF are listed in [NOTICE](NOTICE).
+Part of the LPDF project.
